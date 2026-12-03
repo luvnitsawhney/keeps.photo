@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A film for someone you love — on us · Keeps</title>
+<!-- Hidden page: sent to creators by DM. Not in the sitemap or any nav. Not blocked in robots.txt, so Google can read this noindex. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="We'll make their Keeps film for free. You share one link. We do the rest.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keeps">
+<meta property="og:url" content="https://keeps.photo/creators">
+<meta property="og:title" content="A film for someone you love — on us">
+<meta property="og:description" content="We'll make their Keeps film for free. You share one link. We do the rest.">
+<meta property="og:image" content="https://keeps.photo/assets/brand/og-creators.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Keeps film playing in a postcard, with the words: a film for someone you love, on us.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A film for someone you love — on us">
+<meta name="twitter:image" content="https://keeps.photo/assets/brand/og-creators.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter Tight is the fallback for Helvetica Neue. Caveat is only for the founder's handwritten note (the Postcard film's handwriting). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/keeps.css?v=20261214">
+<style>
+  /* Creator page. Everything here is built from keeps.css tokens; only the postcard, polaroid and note are new shapes. */
+  body { background: #fff; }
+  .cr-nav .bar1 { justify-content: center; }
+  @media (min-width: 900px) { .cr-nav .bar1 { justify-content: space-between; } }
+  .cr-nav .end { display: none; font-size: 14px; color: var(--grey); letter-spacing: 0; }
+  @media (min-width: 900px) { .cr-nav .end { display: block; } }
+
+  /* ---------- 1 · hero postcard ---------- */
+  .cr-hero { text-align: left; padding-top: clamp(28px, 6vw, 72px); background: #fff; }
+  .cr-hero-grid { display: grid; gap: clamp(36px, 5vw, 56px); align-items: center; }
+  @media (min-width: 960px) { .cr-hero-grid { grid-template-columns: 1.02fr 1fr; } }
+  .postcard {
+    position: relative; background: var(--cream); color: var(--ink); border-radius: var(--r-md);
+    padding: var(--padding-medium) var(--padding-medium) var(--padding-medium);
+    box-shadow: 0 30px 70px -30px rgba(0, 30, 120, .35), 0 0 0 1px rgba(0, 0, 0, .06);
+    transform: rotate(-1.2deg);
+  }
+  @media (min-width: 760px) { .postcard { padding: var(--padding-large) 40px 36px; } }
+  .postcard::before { /* airmail edge, in brand blue */
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 7px; border-radius: var(--r-md) var(--r-md) 0 0;
+    background: repeating-linear-gradient(-45deg, var(--blue) 0 12px, transparent 12px 20px, #ff7ac6 20px 32px, transparent 32px 40px);
+  }
+  .stamp { /* perforated edge: a dotted cream border over the blue */
+    position: absolute; top: 18px; right: 18px; width: 60px; height: 70px; display: grid; place-items: center; transform: rotate(4deg);
+    background: var(--blue); color: #fff; padding: 4px; border: 4px dotted var(--cream); box-shadow: 0 0 0 1px rgba(0, 78, 247, .15);
+  }
+  .stamp span { display: grid; place-items: center; align-content: center; gap: 3px; width: 100%; height: 100%; border: 1.5px solid rgba(255,255,255,.7); }
+  .stamp svg { width: 22px; height: auto; color: #fff; }
+  .stamp b { font-size: 9px; letter-spacing: .08em; font-weight: 700; }
+  .postmark { position: absolute; top: 50px; right: 64px; width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid rgba(0, 78, 247, .35);
+    display: grid; place-items: center; text-align: center; color: rgba(0, 78, 247, .5); font-size: 8px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; transform: rotate(-14deg); background: rgba(255, 254, 247, .4); }
+  .greet { font-family: "Caveat", var(--f); font-size: 34px; line-height: 1; font-weight: 700; color: var(--blue); letter-spacing: 0; padding-right: 110px; min-height: 34px; }
+  .postcard h1 { margin-top: 44px; font-size: clamp(34px, 5vw, 60px); }
+  .postcard .lede { margin-top: 18px; color: #3a3a3c; font-size: clamp(17px, 1.7vw, 20px); }
+  .addr { margin-top: 26px; display: grid; gap: 10px; font-size: 15px; letter-spacing: 0; }
+  .addr div { display: flex; gap: 10px; align-items: baseline; border-bottom: 1.5px solid rgba(0, 0, 0, .12); padding-bottom: 6px; min-width: 0; }
+  .addr dt { color: var(--grey); width: 2.4em; flex: none; }
+  .addr dd { margin: 0; font-family: "Caveat", var(--f); font-size: 24px; line-height: 1; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cr-hero .cta-stack { align-items: flex-start; margin-top: 34px; }
+  .cr-hero .screen { transform: none; }
+
+  /* ---------- 2 · steps ---------- */
+  .cr-steps .how-card { padding-bottom: var(--padding-large); }
+  .cr-steps .how-card > p { margin-bottom: var(--padding-medium); }
+  .cr-steps .chip { position: relative; bottom: auto; left: auto !important; right: auto !important; width: 100%; margin-top: auto; box-shadow: 0 12px 30px -14px rgba(0, 20, 80, .35); }
+  .cr-steps .how-card .on-us { position: absolute; top: var(--padding-large); right: var(--padding-large); }
+  .cr-steps .how-card.c3 { background: #0b1a3a; color: #fff; }
+  .cr-steps .how-card.c3 > p { color: var(--on-dark-soft); }
+  .cr-steps .how-card.c3 .num { background: var(--blue); }
+  .chip .ok { flex: none; width: var(--sizing-x-small); height: var(--sizing-x-small); border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; }
+
+  /* ---------- 3 · what you get ---------- */
+  .styles { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; scroll-padding-left: var(--gutter); overscroll-behavior-x: contain; }
+  .styles::-webkit-scrollbar { display: none; }
+  @media (min-width: 760px) { .styles { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 0; } }
+  .style { margin: 0; scroll-snap-align: start; }
+  .style img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-md); box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  .style h3 { margin-top: 12px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .style p { margin-top: 2px; color: var(--grey); font-size: 15px; letter-spacing: 0; }
+  .gets { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; display: grid; gap: 12px; }
+  @media (min-width: 760px) { .gets { grid-template-columns: 1fr 1fr; } }
+  .gets li { position: relative; padding: 18px 20px 18px 56px; border-radius: var(--r-md); background: #eef3ff; font-size: 17px; line-height: 1.4; }
+  .gets li b { display: block; }
+  .gets li span { color: #3a3a3c; font-size: 15.5px; }
+  .gets li::before { content: ""; position: absolute; left: 20px; top: 20px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .free { display: inline-flex; align-items: baseline; gap: 10px; }
+  .free s { font-weight: 700; text-decoration-thickness: 2px; color: var(--grey); }
+
+  /* ---------- 4 · what we'd love ---------- */
+  .loves { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .loves { grid-template-columns: repeat(3, 1fr); } }
+  .love { background: rgba(255,255,255,.08); border-radius: var(--r-md); padding: 22px 22px 24px; }
+  .love svg { width: 28px; height: 28px; color: #fff; }
+  .love h3 { margin-top: 14px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+  .love p { margin-top: 4px; color: var(--on-dark-soft); font-size: 15.5px; }
+  .rules { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .rules li { position: relative; padding-left: 34px; font-size: 17px; line-height: 1.45; color: var(--on-dark-soft); }
+  .rules li b { color: #fff; font-weight: 500; }
+  .rules li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23004ef7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .rules code { font: inherit; color: #fff; background: rgba(255,255,255,.12); padding: 1px 7px; border-radius: 6px; }
+
+  /* ---------- 5 · form ---------- */
+  .cr-form .card { padding: var(--padding-medium); max-width: 640px; color: var(--ink); }
+  @media (min-width: 760px) { .cr-form .card { padding: 40px; } }
+  .cr-form .card h2 { margin-top: 0; }
+  .cr-form .tones label { cursor: pointer; }
+  .cr-form .tones span { gap: 8px; }
+  .cr-form .tones svg { width: 16px; height: 16px; }
+  .cr-form .field > .lbl { font-size: 15px; font-weight: 500; }
+  .handle { position: relative; }
+  .handle::before { content: "@"; position: absolute; left: var(--padding-small); top: 50%; transform: translateY(-50%); color: var(--grey); pointer-events: none; }
+  .handle input { padding-left: calc(var(--padding-small) + 1.05em); }
+  input[type=date] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
+  input[type=date]::-webkit-date-and-time-value { text-align: left; }
+  .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cr-form .btn.block { margin-top: var(--space-content-to-button); }
+  .cr-form .fine { margin-top: 14px; font-size: 13.5px; color: var(--grey); letter-spacing: 0; text-align: center; }
+  .cr-form .fine a { color: inherit; }
+  .btn.is-loading { pointer-events: none; opacity: .8; }
+
+  /* success: a polaroid drops in */
+  .done { text-align: center; padding: 8px 0 4px; }
+  .polaroid { width: min(260px, 74%); margin: 0 auto; background: #fff; padding: 12px 12px 0; border-radius: 4px;
+    box-shadow: 0 24px 50px -18px rgba(0, 20, 80, .45), 0 0 0 1px rgba(0,0,0,.06); transform: rotate(-4deg); }
+  .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; filter: saturate(.9) contrast(1.02); }
+  .polaroid figcaption { font-family: "Caveat", var(--f); font-size: 28px; line-height: 1; padding: 14px 4px 16px; color: var(--ink); letter-spacing: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .done.go .polaroid { animation: drop 1.05s cubic-bezier(.2, .9, .25, 1.15) both; }
+    .done.go .polaroid img { animation: develop 2.4s .5s ease-out both; }
+    .done.go h2, .done.go p { animation: fadeup .6s .55s var(--ease) both; }
+  }
+  @keyframes drop { 0% { transform: translateY(-140%) rotate(14deg); opacity: 0; } 55% { opacity: 1; } 100% { transform: rotate(-4deg); } }
+  @keyframes develop { from { filter: saturate(0) brightness(1.6) contrast(.6); } to { filter: saturate(.9) contrast(1.02); } }
+  @keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .done h2 { margin-top: 28px !important; }
+  .done p { margin-top: 10px; color: #3a3a3c; font-size: 17px; }
+  .confetti { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+
+  /* ---------- 6 · sign-off ---------- */
+  .note { position: relative; max-width: 560px; margin: 0 auto; background: var(--cream); border-radius: 6px; padding: 40px 28px 30px;
+    box-shadow: 0 26px 60px -28px rgba(0, 30, 120, .4), 0 0 0 1px rgba(0,0,0,.05); transform: rotate(.8deg);
+    background-image: repeating-linear-gradient(transparent 0 37px, rgba(0, 78, 247, .12) 37px 38px); background-position: 0 30px; }
+  .note::before { /* tape */ content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 209, 26, .55); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .note p { font-family: "Caveat", var(--f); font-size: 27px; line-height: 38px; color: #1b2a4a; letter-spacing: 0; text-wrap: pretty; }
+  .note p + p { margin-top: 0; }
+  .note .sig { margin-top: 12px; font-size: 36px; color: var(--blue); }
+  .note .role { font-family: var(--f); font-size: 14px; line-height: 1.4; color: var(--grey); letter-spacing: 0; }
+  .note .av { position: absolute; right: 22px; bottom: 26px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; transform: rotate(-6deg); }
+  .note .av svg { width: 22px; height: auto; }
+
+  .cr-foot .foot-top { grid-template-columns: 1fr; }
+</style>
+</head>
+<body>
+
+<header class="nav cr-nav">
+  <div class="wrap">
+    <div class="bar1">
+      <a class="logo" href="/" aria-label="Keeps home"><span class="lock" aria-hidden="true"><svg class="mk" viewBox="108 8 122 176"><use href="assets/brand/keeps-mark.svg#mark"/></svg><svg class="wm" viewBox="0 222 368 92"><use href="assets/brand/keeps-logo.svg#logo"/></svg></span></a>
+      <span class="end">A little note for you</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO: a postcard addressed to them -->
+  <section class="hero cr-hero" aria-labelledby="hero-h">
+    <div class="wrap cr-hero-grid">
+      <div>
+        <article class="postcard">
+          <span class="stamp" aria-hidden="true"><span><svg viewBox="108 8 122 176"><use href="assets/brand/keeps-mark.svg#mark"/></svg><b>KEEPS</b></span></span>
+          <span class="postmark" aria-hidden="true">WITH<br>LOVE<br>2026</span>
+          <p class="greet" id="greet">Hi there,</p>
+          <h1 class="h-xl" id="hero-h">
+            <span id="h-who">Someone you love has a big day coming.</span>
+            <span class="tone-blue">Let's make them cry (the good&nbsp;way).</span>
+          </h1>
+          <p class="lede" id="hero-sub">We'll make their Keeps film for free. You share one link. We do the&nbsp;rest.</p>
+          <dl class="addr">
+            <div><dt>To</dt><dd id="addr-to">you</dd></div>
+            <div><dt>For</dt><dd id="addr-for">someone you love</dd></div>
+          </dl>
+        </article>
+        <div class="cta-stack">
+          <a class="btn primary" href="#yes" data-cta="hero"><span>Say yes</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="micro">Takes a minute <span class="dot">·</span> No catch</p>
+        </div>
+      </div>
+      <figure class="screen" id="cr-screen">
+        <video id="cr-video" muted loop playsinline preload="none" poster="assets/films/creators.jpg?v=20261203" aria-label="A real Keeps film: video wishes and family photos in framed prints.">
+          <source data-src="assets/films/creators.mp4?v=20261203" type="video/mp4">
+        </video>
+        <figcaption class="tag">A real Keeps film</figcaption>
+        <button class="vtoggle" type="button" aria-pressed="false" aria-label="Pause video" data-video="cr-video">
+          <svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>
+        </button>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 · HOW IT WORKS -->
+  <section class="band cream cr-steps" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">How it works</p>
+        <h2 class="h-lg rise" id="how-h"><span>Three steps.</span><span class="tone-blue">You only do two.</span></h2>
+      </div>
+      <ol class="how-cards after-head">
+        <li class="how-card c1 rise">
+          <span class="num" aria-hidden="true">1</span>
+          <h3><span class="sr">Step 1: </span>Tell us who it's&nbsp;for</h3>
+          <p>Their name, the occasion and the&nbsp;date.</p>
+          <div class="chip"><img class="sw" src="assets/styles/gold.jpg" alt="" width="640" height="480" loading="lazy"><span class="t"><b class="js-who-cap">Someone you love</b><span>Birthday · Sat 12 Dec</span></span><span class="tick"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        </li>
+        <li class="how-card c2 rise d1">
+          <span class="num" aria-hidden="true">2</span>
+          <h3><span class="sr">Step 2: </span>Share one&nbsp;link</h3>
+          <p>Family and friends upload clips from any phone. No&nbsp;app.</p>
+          <div class="chip"><span class="av"><i>P</i><i>T</i><i>N</i><i>+5</i></span><span class="t"><b>8 people sent a wish</b><span>All in one place</span></span></div>
+        </li>
+        <li class="how-card c3 rise d2">
+          <span class="num" aria-hidden="true">3</span>
+          <span class="pill on-us">We do this</span>
+          <h3><span class="sr">Step 3: </span>We edit their&nbsp;film</h3>
+          <p>A <span class="nb">5–10 minute</span> film, ready within an hour of uploads&nbsp;closing.</p>
+          <div class="chip"><span class="ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t"><b id="ready-chip">Their film is ready</b><span>Within the hour</span></span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · WHAT YOU GET -->
+  <section class="band white" aria-labelledby="get-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">What you get</p>
+        <h2 class="h-lg rise" id="get-h"><span>The full film.</span><span class="tone-blue">On&nbsp;us.</span></h2>
+        <p class="lede rise d1"><span class="free"><s>$99</s></span> Free for you. Same film, same care as every one we make. Pick the style:</p>
+      </div>
+      <div class="styles after-head" tabindex="0" aria-label="Film styles, scroll sideways on phones">
+        <figure class="style rise"><img src="assets/films/postcard.jpg" alt="Postcard style: stamps, postcards and a handwritten note around the title." width="1280" height="720" loading="lazy"><h3>Postcard</h3><p>Stamps and handwritten notes</p></figure>
+        <figure class="style rise d1"><img src="assets/films/gallery.jpg" alt="Gallery style: a bold title with photos floating in depth." width="1280" height="720" loading="lazy"><h3>Gallery</h3><p>Bold titles, photos in depth</p></figure>
+        <figure class="style rise d2"><img src="assets/films/elegant.jpg" alt="Keepsake style: framed prints over a soft pile of memories." width="1280" height="720" loading="lazy"><h3>Keepsake</h3><p>Framed prints, quiet and warm</p></figure>
+      </div>
+      <ul class="gets">
+        <li class="rise"><b>The full $99 film, free</b><span>A <span class="nb">5–10 minute</span> film in full HD. Yours to keep.</span></li>
+        <li class="rise d1"><b>Old photos, made new</b><span>Prints are scanned and straightened. Sideways shots, fixed.</span></li>
+        <li class="rise"><b>One free remake</b><span>If anything's not quite right, tell us and we'll redo it.</span></li>
+        <li class="rise d1"><b>Made by hand</b><span>Music, titles and a real story. Not a slideshow.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · WHAT WE'D LOVE -->
+  <section class="band dark" aria-labelledby="love-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">In return</p>
+        <h2 class="h-lg rise" id="love-h"><span>What we'd love.</span><span class="tone-blue">Only if you love&nbsp;it.</span></h2>
+        <p class="lede rise d1">If the film lands, share one of these. Whatever feels like&nbsp;you.</p>
+      </div>
+      <div class="loves after-head">
+        <div class="love rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><h3>A reaction reel</h3><p>The moment they watch it.</p></div>
+        <div class="love rise d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="2.5 2"/></svg><h3>A story set</h3><p>A few frames, as it happens.</p></div>
+        <div class="love rise d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M19 7v10M22 9v6"/></svg><h3>A carousel</h3><p>Stills from the film and the day.</p></div>
+      </div>
+      <ul class="rules rise">
+        <li><b>No script.</b> Say it your way, or don't say much at all.</li>
+        <li><b>Label it as gifted.</b> Use <code>#gifted</code> or the paid-partnership tag.</li>
+        <li><b>Ask first.</b> Get <span id="ask-who">their</span> OK before you post their&nbsp;face.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · SAY YES -->
+  <section class="band blue cr-form" id="yes" aria-labelledby="yes-h">
+    <div class="wrap">
+      <div class="card rise" id="form-card">
+        <form id="cr-form" novalidate>
+          <p class="caps">Say yes</p>
+          <h2 id="yes-h">Let's make their film.</h2>
+          <p class="sub">We'll send your private link within 24&nbsp;hours.</p>
+
+          <div class="row2">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="creator_name" autocomplete="given-name" maxlength="60" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required></div>
+          </div>
+
+          <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+            <legend class="lbl" style="padding:0;margin-bottom:var(--space-between-text)">Where you post</legend>
+            <div class="tones">
+              <label><input type="radio" name="platform" value="instagram" required><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</span></label>
+              <label><input type="radio" name="platform" value="tiktok"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.4 2.6 2.2 4.3 5 4.5"/></svg>TikTok</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="f-handle">Your handle</label><div class="handle"><input id="f-handle" name="handle" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required></div></div>
+
+          <div class="field"><label for="f-for">Who it's for</label><input id="f-for" name="recipient" maxlength="80" placeholder="My mum, Jane" required></div>
+
+          <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+            <legend class="lbl" style="padding:0;margin-bottom:var(--space-between-text)">The occasion</legend>
+            <div class="tones">
+              <label><input type="radio" name="occasion" value="birthday" required><span>Birthday</span></label>
+              <label><input type="radio" name="occasion" value="anniversary"><span>Anniversary</span></label>
+              <label><input type="radio" name="occasion" value="retirement"><span>Retirement</span></label>
+              <label><input type="radio" name="occasion" value="wedding"><span>Wedding</span></label>
+              <label><input type="radio" name="occasion" value="farewell"><span>Farewell</span></label>
+              <label><input type="radio" name="occasion" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field"><label for="f-date">The big day</label><input id="f-date" name="event_date" type="date" required></div>
+
+          <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+
+          <p class="err-text" id="f-err" role="alert"></p>
+          <button class="btn primary block" type="submit" id="f-go"><span>Say yes</span> <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="fine">We only use this to make your film. <a href="privacy.html">Privacy</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · SIGN-OFF -->
+  <section class="band cream" aria-label="A note from Luvnit, our founder">
+    <div class="wrap">
+      <div class="note rise">
+        <p id="note-hi">Hi there,</p>
+        <p>I started Keeps because the best gift is everyone who loves you, in one place. Thank you for thinking of someone this way. I can't wait to see their face.</p>
+        <p class="sig">Luvnit</p>
+        <p class="role">Founder, Keeps</p>
+        <span class="av" aria-hidden="true"><svg viewBox="108 8 122 176"><use href="assets/brand/keeps-mark.svg#mark"/></svg></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot cr-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-tag">Keep your memories&nbsp;alive.</p>
+    </div>
+    <a class="foot-logo" href="/" aria-label="Keeps home"><svg viewBox="114 13 538 165" aria-hidden="true"><use href="assets/brand/keeps-wide.svg#wide"/></svg></a>
+    <div class="legal">
+      <span>© 2026 Keeps · <a data-contact></a></span>
+      <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=20261211"></script><script src="assets/analytics.js?v=20261211"></script>
+<script src="assets/common.js?v=20261211"></script><script src="assets/ui.js?v=20261203"></script>
+<script>
+// Creator page: personalised from ?name=&for=, utm_* kept on every event, form saved to keeps.creator_leads.
+(function () {
+  const qs = new URLSearchParams(location.search), $ = (s) => document.querySelector(s);
+
+  // ---------- params: letters, spaces, apostrophes, hyphens and dots only; short; always set as text, never HTML ----------
+  const clean = (v, max) => String(v || "").normalize("NFKC").replace(/[^\p{L}\p{M}\s'’.\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, max).trim();
+  const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  const poss = (s) => /s$/i.test(s) ? s + "’" : s + "’s";
+  const name = cap(clean(qs.get("name"), 30));
+  const forWho = clean(qs.get("for"), 40);
+
+  const utm = {};
+  qs.forEach((v, k) => { if (/^utm_[a-z_]{1,20}$/i.test(k) && Object.keys(utm).length < 8) utm[k.toLowerCase()] = String(v).replace(/[^\w\s.\-+:@/]/g, "").slice(0, 100); });
+
+  const set = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
+  if (name) { set("#greet", `Hi ${name},`); set("#note-hi", `Dear ${name},`); set("#addr-to", name); }
+  if (forWho) {
+    set("#h-who", `${cap(forWho)} has a big day coming.`);
+    set("#hero-sub", `We'll make a Keeps film for ${forWho}, for free. You share one link. We do the rest.`);
+    set("#addr-for", forWho);
+    set("#ready-chip", `${cap(poss(forWho))} film is ready`);
+    document.querySelectorAll(".js-who-cap").forEach((el) => (el.textContent = cap(forWho)));
+    set("#ask-who", poss(forWho));
+    $("#f-for").placeholder = cap(forWho);
+  }
+  if (name) $("#f-name").value = name;
+
+  // ---------- analytics: utm_* ride on every event (super properties) ----------
+  K.register({ ...utm, page_kind: "creators" });
+  K.track("creator_page_viewed", { name: name || null, for: forWho || null, ...utm });
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-cta]"); if (a) K.track("creator_cta_clicked", { from: a.dataset.cta, ...utm }); });
+
+  // ---------- video: loads only when near, plays only when visible, muted ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const v = $("#cr-video"), btn = document.querySelector(".vtoggle");
+  let userPaused = reduce, loaded = false;
+  const load = () => { if (loaded) return; loaded = true; const s = v.querySelector("source"); s.src = s.dataset.src; v.load(); };
+  const syncBtn = () => { btn.setAttribute("aria-pressed", String(userPaused)); btn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video"); };
+  syncBtn();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(); }), { rootMargin: "50% 0px" }).observe(v);
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && !userPaused) { load(); v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 }).observe(v);
+  } else load();
+  btn.addEventListener("click", () => { userPaused = !userPaused; if (userPaused) v.pause(); else { load(); v.play().catch(() => {}); } syncBtn(); });
+
+  // ---------- form ----------
+  const f = $("#cr-form"), err = $("#f-err"), go = $("#f-go"), t0 = Date.now();
+  const dateIn = $("#f-date");
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateIn.min = today.toISOString().slice(0, 10);
+  const txt = (el, max) => String(el.value || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+  const pick = (n) => (f.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+  const REST = new URL(K.cfg.api).origin + "/rest/v1/creator_leads";
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    const row = {
+      creator_name: txt($("#f-name"), 60),
+      email: txt($("#f-email"), 200).toLowerCase(),
+      platform: pick("platform"),
+      handle: txt($("#f-handle"), 60).replace(/^@+/, "").replace(/\s/g, ""),
+      recipient: txt($("#f-for"), 80),
+      occasion: pick("occasion"),
+      event_date: dateIn.value || null,
+      invited_name: name || null, invited_for: forWho || null,
+      utm: Object.keys(utm).length ? utm : null,
+      referrer: document.referrer ? document.referrer.slice(0, 300) : null,
+      posthog_id: K.phId(),
+    };
+    const miss = !row.creator_name ? "your name" : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email) ? "a valid email" : !row.platform ? "where you post"
+      : !row.handle ? "your handle" : !row.recipient ? "who it's for" : !row.occasion ? "the occasion" : !row.event_date ? "the date" : "";
+    if (miss) { err.textContent = `Just add ${miss}.`; return; }
+    if ($("#f-web").value || Date.now() - t0 < 2500) return showDone(row);   // a bot: look done, save nothing
+
+    go.disabled = true; go.classList.add("is-loading"); go.querySelector("span").textContent = "Sending…";
+    try {
+      const r = await fetch(REST, { method: "POST", headers: { "content-type": "application/json", apikey: K.cfg.publishableKey, "Content-Profile": "keeps", Prefer: "return=minimal" }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(String(r.status));
+      K.track("creator_form_submitted", { platform: row.platform, occasion: row.occasion, has_invite_name: !!name, has_invite_for: !!forWho, ...utm });
+      showDone(row);
+    } catch (x) {
+      K.track("creator_form_failed", { status: x.message, ...utm });
+      err.innerHTML = `That didn't send. Try again, or email <a href="mailto:${K.esc(K.cfg.contactEmail)}">${K.esc(K.cfg.contactEmail)}</a>.`;
+      go.disabled = false; go.classList.remove("is-loading"); go.querySelector("span").textContent = "Say yes";
+    }
+  });
+
+  function showDone(row) {
+    const card = $("#form-card"), who = row.recipient || forWho || "them";
+    card.innerHTML = `<div class="done" role="status" aria-live="polite">
+      <figure class="polaroid"><img src="assets/films/hero.jpg" alt=""><figcaption></figcaption></figure>
+      <h2>Lovely.</h2><p>We'll send your link within 24&nbsp;hours.</p></div>`;
+    card.querySelector("figcaption").textContent = `For ${who.replace(/^(My|Your|Our|Their)\b/, (m) => m.toLowerCase())} ♡`;
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    requestAnimationFrame(() => card.querySelector(".done").classList.add("go"));
+    setTimeout(() => K.confetti && K.confetti(), 650);
+  }
+})();
+</script>
+</body>
+</html>
